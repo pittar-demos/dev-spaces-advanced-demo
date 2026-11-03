@@ -22,7 +22,7 @@ data:
         <mirror>
           <id>internal-maven-repository</id>
           <name>Internal Maven Repository</name>
-          <url>https://your.internal.repo/repository/maven-public/</url>
+          <url>http://nexus3.nexus.svc.cluster.local:8081/repository/maven-public/</url>
           <mirrorOf>*</mirrorOf>
         </mirror>
       </mirrors>
