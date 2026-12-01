@@ -1,0 +1,35 @@
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.0 AS builder
+
+# 1. Update to the desired Claude Code release version
+ARG CLAUDE_CODE_VERSION=2.1.330
+ARG TARGETARCH
+
+# 2. Download the architecture-specific binary
+RUN set -e && \
+    case "${TARGETARCH}" in \
+      amd64) PLATFORM="linux-x64" ;; \
+      arm64) PLATFORM="linux-arm64" ;; \
+      *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
+    esac && \
+    curl -fsSL -o /usr/local/bin/claude \
+      "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/${CLAUDE_CODE_VERSION}/${PLATFORM}/claude" && \
+    chmod +x /usr/local/bin/claude
+
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.0
+
+COPY --from=builder /usr/local/bin/claude /usr/local/bin/claude-bin
+
+# Wrapper script that redirects HOME to a writable location
+# for OpenShift arbitrary UIDs where $HOME is not writable.
+RUN printf '#!/bin/sh\n\
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"\n\
+CLAUDE_TMP_HOME="/tmp/claude-home"\n\
+if [ ! -w "$HOME" ]; then\n\
+  export HOME="$CLAUDE_TMP_HOME"\n\
+fi\n\
+mkdir -p "$HOME/.claude"\n\
+exec "$SCRIPT_DIR/claude-bin" "$@"\n' > /usr/local/bin/claude && \
+    chmod +x /usr/local/bin/claude
+
+LABEL org.opencontainers.image.description="Claude Code CLI tool for DevWorkspace injection" \
+      org.opencontainers.image.source="https://github.com/che-incubator/che-ai-tool-images.git"

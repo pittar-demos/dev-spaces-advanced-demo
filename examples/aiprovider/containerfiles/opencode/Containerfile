@@ -1,0 +1,37 @@
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.0 AS builder
+
+# 1. Update to the desired OpenCode 2.x release tag
+ARG OPENCODE_VERSION=v2.4.3
+ARG TARGETARCH
+
+RUN microdnf install -y tar gzip && microdnf clean all
+
+# 2. Download and extract the 2.x binary
+# Double-check the release URL and asset filename on GitHub for your specific 2.x tag
+RUN set -e && \
+    case "${TARGETARCH}" in \
+      amd64) ARCH="x64" ;; \
+      arm64) ARCH="arm64" ;; \
+      *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
+    esac && \
+    curl -fsSL -o /tmp/opencode.tar.gz \
+      "https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}/opencode-linux-${ARCH}.tar.gz" && \
+    tar -xzf /tmp/opencode.tar.gz -C /tmp && \
+    mv /tmp/opencode /usr/local/bin/opencode && \
+    chmod +x /usr/local/bin/opencode
+
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.0
+
+COPY --from=builder /usr/local/bin/opencode /usr/local/bin/opencode-bin
+
+RUN printf '#!/bin/sh\n\
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"\n\
+OC_HOME="/tmp/opencode-home"\n\
+mkdir -p "$OC_HOME/.config" "$OC_HOME/.local/share"\n\
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$OC_HOME/.config}"\n\
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$OC_HOME/.local/share}"\n\
+exec "$SCRIPT_DIR/opencode-bin" "$@"\n' > /usr/local/bin/opencode && \
+    chmod +x /usr/local/bin/opencode
+
+LABEL org.opencontainers.image.description="OpenCode CLI tool for DevWorkspace injection" \
+      org.opencontainers.image.source="https://github.com/che-incubator/che-ai-tool-images.git"

@@ -1,0 +1,45 @@
+{
+  "providers": [
+    {
+      "id": "opencodeai/opencode",
+      "name": "OpenCode",
+      "publisher": "opencode.ai",
+      "description": "Open-source terminal AI coding agent supporting 75+ LLM providers.",
+      "docsUrl": "https://opencode.ai",
+      "icon": "https://example.com/opencode-icon.svg"
+    },
+    {
+      "id": "anthropic/claude",
+      "name": "Claude",
+      "publisher": "Anthropic",
+      "description": "Anthropic Claude AI coding assistant for terminal — autonomous coding, debugging, and codebase exploration.",
+      "docsUrl": "https://docs.anthropic.com/claude/reference/getting-started-with-the-api",
+      "icon": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"
+    }
+  ],
+  "tools": [
+    {
+      "providerId": "opencodeai/opencode",
+      "tag": "v2.4.3",
+      "name": "OpenCode",
+      "url": "https://opencode.ai",
+      "binary": "opencode",
+      "pattern": "init",
+      "injectorImage": "quay.io/pittar/ds-opencode:2.4.3",
+      "envVarName": "OPENAI_API_KEY",
+      "arch": ["x86_64", "arm64"]
+    },
+    {
+      "providerId": "anthropic/claude",
+      "tag": "2.1.330",
+      "name": "Claude Code",
+      "url": "https://claude.ai/code",
+      "binary": "claude",
+      "pattern": "init",
+      "injectorImage": "quay.io/pittar/ds-claude-code:2.1.330",
+      "envVarName": "ANTHROPIC_API_KEY",
+      "arch": ["x86_64", "arm64"]
+    }
+  ],
+  "defaultAiProviders": ["opencodeai/opencode"]
+}
