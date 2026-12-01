@@ -16,7 +16,7 @@ data:
           "publisher": "opencode.ai",
           "description": "Open-source terminal AI coding agent supporting 75+ LLM providers.",
           "docsUrl": "https://opencode.ai",
-          "icon": "https://example.com/opencode-icon.svg"
+          "icon": "https://opencode.ai/brand/files/opencode-logo-light.svg"
         },
         {
           "id": "anthropic/claude",
