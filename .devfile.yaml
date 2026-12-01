@@ -20,11 +20,11 @@ components:
       cpuRequest: '500m'
       memoryLimit: '8G'
       memoryRequest: '2G'
-commands:
-  - id: configure-opencode
-    exec:
-      component: tools
-      commandLine: "mkdir -p /home/user/.config/opencode && cp /data/opencode/*.* /home/user/.config/opencode/"
-events:
-  postStart:
-    - configure-opencode
+# commands:
+#   - id: configure-opencode
+#     exec:
+#       component: tools
+#       commandLine: "mkdir -p /home/user/.config/opencode && cp /data/opencode/*.* /home/user/.config/opencode/"
+# events:
+#   postStart:
+#     - configure-opencode

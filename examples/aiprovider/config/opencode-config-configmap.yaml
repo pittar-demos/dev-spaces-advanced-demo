@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opencode-global-config
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/component: workspaces-config
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: subpath
+    controller.devfile.io/mount-path: /etc/opencode
+data:
+  opencode.jsonc: |
+    {
+      "$schema": "https://opencode.ai/config.json",
+      "providers": {
+        "MaaS-RHDP": {
+          "name": "MaaS RHDP",
+          "env": ["MAAS_API_KEY"],
+          "package": "@opencode/ai/providers/openai-compatible",
+          "settings": {
+            "baseURL": "https://maas-rhdp.apps.maas.redhatworkshops.io/v1",
+            "apiKey": "{env:MAAS_API_KEY}"
+          },
+          "models": {
+            "gpt-oss-120b": {
+              "name": "gpt-oss-120b"
+            },
+            "minimax-m2": {
+              "name": "minimax-m2"
+            }
+          }
+        }
+      },
+      "mcp": {
+        "servers": {
+          "redhat-docs": {
+            "type": "remote",
+            "url": "https://docs-mcp.api.redhat.com/mcp"
+          },
+          "context7": {
+            "type": "local",
+            "command": [
+              "npx",
+              "-y",
+              "@upstash/context7-mcp",
+              "--api-key",
+              "{env:CONTEXT7_API_KEY}"
+            ]
+          },
+          "k8s": {
+            "type": "local",
+            "command": [
+              "npx",
+              "-y",
+              "kubernetes-mcp-server@latest"
+            ]
+          }
+        }
+      }
+    }

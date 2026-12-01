@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "MaaS-RHDP": {
+      "name": "MaaS RHDP",
+      "env": ["MAAS_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://maas-rhdp.apps.maas.redhatworkshops.io/v1",
+        "apiKey": "{env:MAAS_API_KEY}"
+      },
+      "models": {
+        "gpt-oss-120b": {
+          "name": "gpt-oss-120b"
+        },
+        "minimax-m2": {
+          "name": "minimax-m2"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "redhat-docs": {
+        "type": "remote",
+        "url": "https://docs-mcp.api.redhat.com/mcp"
+      },
+      "context7": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@upstash/context7-mcp",
+          "--api-key",
+          "{env:CONTEXT7_API_KEY}"
+        ]
+      },
+      "k8s": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "kubernetes-mcp-server@latest"
+        ]
+      }
+    }
+  }
+}
