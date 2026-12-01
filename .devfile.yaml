@@ -18,7 +18,7 @@ components:
       mountSources: true
       cpuLimit: '4'
       cpuRequest: '500m'
-      memoryLimit: '8G'
+      memoryLimit: '6G'
       memoryRequest: '2G'
 # commands:
 #   - id: configure-opencode
