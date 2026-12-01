@@ -25,6 +25,14 @@ data:
           "description": "Anthropic Claude AI coding assistant for terminal — autonomous coding, debugging, and codebase exploration.",
           "docsUrl": "https://docs.anthropic.com/claude/reference/getting-started-with-the-api",
           "icon": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"
+        },
+        {
+          "id": "openai/codex",
+          "name": "Codex",
+          "publisher": "OpenAI",
+          "description": "OpenAI Codex AI coding agent for terminal — local code generation, debugging, and agentic workflows.",
+          "docsUrl": "https://developers.openai.com/codex",
+          "icon": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg"
         }
       ],
       "tools": [
@@ -48,6 +56,17 @@ data:
           "pattern": "init",
           "injectorImage": "quay.io/pittar/ds-claude-code:2.1.330",
           "envVarName": "ANTHROPIC_API_KEY",
+          "arch": ["x86_64", "arm64"]
+        },
+        {
+          "providerId": "openai/codex",
+          "tag": "0.172.0",
+          "name": "Codex CLI",
+          "url": "https://github.com/openai/codex",
+          "binary": "codex",
+          "pattern": "init",
+          "injectorImage": "quay.io/pittar/ds-codex:0.172.0",
+          "envVarName": "OPENAI_API_KEY",
           "arch": ["x86_64", "arm64"]
         }
       ],
