@@ -54,7 +54,7 @@ data:
           "url": "https://claude.ai/code",
           "binary": "claude",
           "pattern": "init",
-          "injectorImage": "quay.io/pittar/ds-claude-code:2.1.330",
+          "injectorImage": "quay.io/pittar/ds-claudecode:2.1.330",
           "envVarName": "ANTHROPIC_API_KEY",
           "arch": ["x86_64", "arm64"]
         },
