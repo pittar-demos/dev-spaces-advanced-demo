@@ -13,7 +13,7 @@ metadata:
 components:
   - name: tools
     container:
-      image: quay.io/pittar/custom-udi-demo:latest
+      image: registry.redhat.io/devspaces/udi-rhel9:3.31
       args: ['tail', '-f', '/dev/null']
       mountSources: true
       cpuLimit: '4'
